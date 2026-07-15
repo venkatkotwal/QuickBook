@@ -1,0 +1,21 @@
+import mongoose from 'mongoose';
+
+const notificationSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    title: { type: String, required: true },
+    message: { type: String, required: true },
+    type: {
+      type: String,
+      enum: ['booking', 'reminder', 'cancellation', 'reschedule', 'approval', 'system'],
+      default: 'system',
+    },
+    isRead: { type: Boolean, default: false },
+    relatedId: { type: mongoose.Schema.Types.ObjectId },
+    relatedModel: { type: String, enum: ['Appointment', 'Provider', 'User', ''] },
+  },
+  { timestamps: true }
+);
+
+const Notification = mongoose.model('Notification', notificationSchema);
+export default Notification;
